@@ -136,12 +136,23 @@
 
 /* ── HERO ── */
 .cyber-hero {
+  background-image: url("/assets/hero.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   position: relative;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background-blend-mode: overlay;
+}
+
+.cyber-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background:
     radial-gradient(
       circle at 20% 50%,
@@ -154,6 +165,7 @@
       transparent 50%
     ),
     var(--bg-dark);
+  pointer-events: none;
 }
 
 .cyber-hero::before {
@@ -164,6 +176,7 @@
     linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
   background-size: 60px 60px;
+  pointer-events: none;
 }
 
 .hero-content {
@@ -677,8 +690,12 @@
 }
 
 @keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .modal-content {
@@ -699,8 +716,14 @@
 }
 
 @keyframes slide-up {
-  from { transform: translateY(20px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .modal-close {
