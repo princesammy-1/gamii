@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { AuthProvider } from "./context/AuthContext";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
 import GameGrid from "./components/GameGrid";
@@ -22,14 +23,14 @@ function App() {
   };
 
   return (
-    <>
+    <AuthProvider>
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <HeroSection />
       <GameGrid />
       <CommunitySection />
       <NewsSection />
       <Footer />
-    </>
+    </AuthProvider>
   );
 }
 

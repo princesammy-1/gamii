@@ -12,12 +12,14 @@ html {
 }
 
 body {
-  font-family: 'Segoe UI', 'Courier New', monospace;
+  font-family: "Segoe UI", "Courier New", monospace;
   background: #0a0a0f;
   color: #c0c0d0;
   line-height: 1.6;
   overflow-x: hidden;
-  transition: background 0.4s, color 0.4s;
+  transition:
+    background 0.4s,
+    color 0.4s;
 }
 
 body[data-theme="light"] {

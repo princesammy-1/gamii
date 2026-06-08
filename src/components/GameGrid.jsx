@@ -1,7 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-
-const PLACEHOLDER =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180'%3E%3Crect fill='%231a1a2a' width='320' height='180'/%3E%3Ctext x='50%25' y='50%25' fill='%23888899' font-size='14' text-anchor='middle' dy='.3em' font-family='monospace'%3EPIXEL_STREAM_OFFLINE%3C/text%3E%3C/svg%3E";
+import GameCard from "./GameCard";
 
 const CATEGORIES = ["shooter", "mmorpg", "strategy", "racing", "moba", "sports"];
 
@@ -66,10 +64,6 @@ const GameGrid = () => {
       });
   };
 
-  const handleImageError = (e) => {
-    e.target.src = PLACEHOLDER;
-  };
-
   if (loading) {
     return (
       <section id="games" className="matrix-section">
@@ -85,10 +79,7 @@ const GameGrid = () => {
         <h2 className="section-title">// LIVE_STUDIO_DATABASE_FEED</h2>
         <div className="error-terminal">
           <p>// ERROR: {error}</p>
-          <button
-            className="retry-btn"
-            onClick={() => window.location.reload()}
-          >
+          <button className="retry-btn" onClick={() => window.location.reload()}>
             RETRY_CONNECTION
           </button>
         </div>
@@ -103,18 +94,7 @@ const GameGrid = () => {
       <h2 className="section-title">// LIVE_STUDIO_DATABASE_FEED</h2>
       <div className="cyber-grid">
         {games.map((game) => (
-          <div key={game.id} className="game-card">
-            <img
-              src={game.thumbnail}
-              alt={game.title}
-              className="card-image"
-              loading="lazy"
-              onError={handleImageError}
-            />
-            <h3>{game.title}</h3>
-            <p>{game.short_description}</p>
-            <span className="platform-tag">{game.platform}</span>
-          </div>
+          <GameCard key={game.id} game={game} />
         ))}
       </div>
 
