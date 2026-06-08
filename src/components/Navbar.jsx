@@ -13,15 +13,31 @@ const Navbar = ({ theme, onToggleTheme }) => {
     <>
       <nav className="cyber-nav">
         <div className="nav-brand">NEON_MATRIX //</div>
-        <button className="nav-toggle" onClick={() => setOpen(!open)} aria-label="Toggle menu">
+        <button
+          className="nav-toggle"
+          onClick={() => setOpen(!open)}
+          aria-label="Toggle menu"
+        >
           <span></span>
           <span></span>
           <span></span>
         </button>
         <ul className={`nav-links ${open ? "open" : ""}`}>
-          <li><a href="#games" onClick={() => setOpen(false)}>GAMES</a></li>
-          <li><a href="#community" onClick={() => setOpen(false)}>COMMUNITY</a></li>
-          <li><a href="#news" onClick={() => setOpen(false)}>NEWS</a></li>
+          <li>
+            <a href="#games" onClick={() => setOpen(false)}>
+              GAMES
+            </a>
+          </li>
+          <li>
+            <a href="#community" onClick={() => setOpen(false)}>
+              COMMUNITY
+            </a>
+          </li>
+          <li>
+            <a href="#news" onClick={() => setOpen(false)}>
+              NEWS
+            </a>
+          </li>
         </ul>
         <div className="nav-actions">
           {user ? (
@@ -34,8 +50,12 @@ const Navbar = ({ theme, onToggleTheme }) => {
               [SIGN_IN]
             </button>
           )}
-          <button className="theme-toggle" onClick={onToggleTheme}>
-            {theme === "dark" ? "[LIGHT]" : "[DARK]"}
+          <button
+            className="theme-toggle"
+            onClick={onToggleTheme}
+            aria-label="Toggle theme"
+          >
+            {theme === "dark" ? "☀️" : "🌙"}
           </button>
           <div className="server-status">
             <span className="status-dot"></span>
