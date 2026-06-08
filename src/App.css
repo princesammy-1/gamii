@@ -144,6 +144,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   background-blend-mode: overlay;
 }
 
@@ -168,6 +169,7 @@
 .cyber-hero::before {
   content: "";
   position: absolute;
+  inset:;
   background-image:
     linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
@@ -248,7 +250,7 @@
 .cyber-btn::before {
   content: "";
   position: absolute;
-  inset: 0;
+  /* inset: 0; */
   background: linear-gradient(
     90deg,
     transparent,
@@ -1126,6 +1128,27 @@
     display: flex;
   }
 
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 0.5rem;
+  }
+
+  .theme-toggle {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .user-btn {
+    padding: 4px 6px;
+  }
+
+  .user-name {
+    display: none;
+  }
+
   .server-status {
     display: none;
   }
@@ -1140,5 +1163,39 @@
 
   .matrix-section {
     padding: 3rem 1rem;
+  }
+}
+
+/* ── EXTRA SMALL DEVICES (480px and below) ── */
+@media (max-width: 480px) {
+  .cyber-nav {
+    height: 60px;
+    padding: 0 0.75rem;
+  }
+
+  .nav-brand {
+    font-size: 1rem;
+    letter-spacing: 2px;
+  }
+
+  .nav-actions {
+    gap: 0.25rem;
+  }
+
+  .theme-toggle {
+    padding: 3px 6px;
+    font-size: 0.65rem;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .user-btn {
+    padding: 3px 5px;
+    font-size: 0.7rem;
+  }
+
+  .user-avatar {
+    width: 24px;
+    height: 24px;
+    font-size: 0.7rem;
   }
 }
