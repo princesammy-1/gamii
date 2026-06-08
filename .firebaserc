@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "gamii"
-  }
+    "default": "gamii",
+    "Project Neon": "gamii-224de"
+  },
+  "targets": {},
+  "etags": {}
 }
