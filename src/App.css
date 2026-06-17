@@ -1148,6 +1148,21 @@
   color: var(--neon-pink);
 }
 
+.link {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--neon-cyan);
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.link:hover {
+  color: var(--neon-pink);
+}
+
 /* ── PLATFORM REVIEWS ── */
 .platform-reviews {
   margin-top: 3rem;
