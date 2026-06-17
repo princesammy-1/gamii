@@ -169,7 +169,7 @@
 .cyber-hero::before {
   content: "";
   position: absolute;
-  inset:;
+  /* inset:; */
   background-image:
     linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
@@ -1084,6 +1084,167 @@
 
 [data-theme="light"] .modal-content {
   box-shadow: 0 0 30px rgba(0, 153, 204, 0.2);
+}
+
+/* ── TERMS ── */
+.terms-body h3 {
+  font-size: 0.85rem;
+  color: var(--neon-cyan);
+  margin: 1.2rem 0 0.4rem;
+  letter-spacing: 1px;
+}
+
+.terms-body p {
+  font-size: 0.8rem;
+  color: var(--text-gray);
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+.terms-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.7rem;
+  color: var(--neon-pink);
+  letter-spacing: 2px;
+}
+
+.footer-link-btn {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: var(--text-gray);
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.footer-link-btn:hover {
+  color: var(--neon-cyan);
+}
+
+/* ── TERMS CHECKBOX ── */
+.terms-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-gray);
+  letter-spacing: 1px;
+}
+
+.terms-checkbox input {
+  accent-color: var(--neon-cyan);
+}
+
+.terms-checkbox .link {
+  color: var(--neon-cyan);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.terms-checkbox .link:hover {
+  color: var(--neon-pink);
+}
+
+/* ── PLATFORM REVIEWS ── */
+.platform-reviews {
+  margin-top: 3rem;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 2rem;
+}
+
+.platform-reviews h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--neon-cyan);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.platform-review-form {
+  max-width: 500px;
+  margin: 0 auto 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.platform-review-form .auth-submit {
+  width: 100%;
+}
+
+.review-success {
+  text-align: center;
+  color: #00cc66;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+
+.platform-reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.platform-review-card {
+  padding: 1rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+}
+
+.platform-review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.platform-review-user {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-light);
+  letter-spacing: 1px;
+}
+
+.platform-review-date {
+  font-size: 0.65rem;
+  color: #555;
+  letter-spacing: 1px;
+}
+
+.platform-review-comment {
+  font-size: 0.8rem;
+  color: var(--text-gray);
+  line-height: 1.5;
+}
+
+.platform-review-empty {
+  text-align: center;
+  color: var(--text-gray);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  padding: 1rem 0;
+}
+
+.avg-rating {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-gray);
+  letter-spacing: 1px;
+}
+
+.avg-rating .big {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--neon-pink);
+  text-shadow: 0 0 10px rgba(255, 0, 85, 0.3);
 }
 
 /* ── RESPONSIVE ── */

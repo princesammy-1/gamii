@@ -7,6 +7,7 @@ const LS_SESSION = "gamii-session";
 const LS_LIBRARY = "gamii-library";
 const LS_FAVORITES = "gamii-favorites";
 const LS_REVIEWS = "gamii-reviews";
+const LS_PLATFORM_REVIEWS = "gamii-platform-reviews";
 
 function load(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
@@ -25,12 +26,14 @@ export function AuthProvider({ children }) {
   const [library, setLibrary] = useState(() => load(LS_LIBRARY, {}));
   const [favorites, setFavorites] = useState(() => load(LS_FAVORITES, {}));
   const [reviews, setReviews] = useState(() => load(LS_REVIEWS, {}));
+  const [platformReviews, setPlatformReviews] = useState(() => load(LS_PLATFORM_REVIEWS, []));
 
   useEffect(() => { save(LS_SESSION, user); }, [user]);
   useEffect(() => { save(LS_USERS, users); }, [users]);
   useEffect(() => { save(LS_LIBRARY, library); }, [library]);
   useEffect(() => { save(LS_FAVORITES, favorites); }, [favorites]);
   useEffect(() => { save(LS_REVIEWS, reviews); }, [reviews]);
+  useEffect(() => { save(LS_PLATFORM_REVIEWS, platformReviews); }, [platformReviews]);
 
   const signup = useCallback((name, email, password) => {
     if (users.find((u) => u.email === email)) return { ok: false, error: "Email already registered" };
@@ -133,6 +136,14 @@ export function AuthProvider({ children }) {
     return result;
   }, [userId, reviews]);
 
+  const addPlatformReview = useCallback((rating, comment) => {
+    if (!userId) return;
+    const review = { userId, userName: user.name, rating, comment, date: new Date().toISOString() };
+    setPlatformReviews((prev) => [review, ...prev]);
+  }, [userId, user]);
+
+  const getPlatformReviews = useCallback(() => platformReviews, [platformReviews]);
+
   return (
     <AuthContext.Provider value={{
       user, login, signup, logout,
@@ -140,6 +151,7 @@ export function AuthProvider({ children }) {
       addToFavorites, removeFromFavorites, isFavorite,
       addReview, getReviews, getUserRating,
       getUserLibrary, getUserFavorites, getUserReviews,
+      addPlatformReview, getPlatformReviews,
     }}>
       {children}
     </AuthContext.Provider>
